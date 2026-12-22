@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+@theme {
+  /* Paleta Maau: fondo ciruela muy oscuro + violeta y coral */
+  --color-ink: #0b0913;
+  --color-panel: #13101e;
+  --color-panel-2: #1b162c;
+  --color-line: #2a2440;
+  --color-brand: #7048ff;
+  --color-brand-bright: #b8a3ff;
+  --color-coral: #ff7a66;
+  --color-coral-bright: #ffa595;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-ink font-sans text-slate-100 antialiased;
+  }
+
+  /* Quita el triangulito nativo de los acordeones (preguntas frecuentes). */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
